@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+DOCUMENTACIO_APARTATS_7_8.md
+ORG_PROFILE_README.md

@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  /* Design Tokens vinculats 1:1 amb les Figma Variables de Corether */
+  --bg-void: #050A14;
+  --bg-surface: #0B1424;
+  --bg-glass: rgba(14, 27, 48, 0.52);
+  --bg-elevated: rgba(17, 34, 61, 0.85);
+
+  --wind-primary: #38BDF8;
+  --wind-soft: rgba(56, 189, 248, 0.12);
+  --wind-cyan: #22D3EE;
+  --ether-mint: #5EEAD4;
+  --ether-mint-soft: rgba(94, 234, 212, 0.14);
+  --ether-indigo: #818CF8;
+  --ether-indigo-soft: rgba(129, 140, 248, 0.14);
+
+  --text-cloud: #F0F9FF;
+  --text-mist: #94A3B8;
+  --text-slate: #64748B;
+  --text-on-accent: #050A14;
+
+  --border-ether: rgba(125, 211, 252, 0.15);
+  --border-wind-active: rgba(56, 189, 248, 0.45);
+
+  --gradient-jet-stream: linear-gradient(135deg, #38BDF8 0%, #5EEAD4 50%, #818CF8 100%);
+  --ease-wind: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-cloud);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+/* Glassmorphism atmosfèric */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-ether);
+  box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.45);
+}
+
+.glass-panel-active {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-wind-active);
+  box-shadow: 0 8px 34px rgba(56, 189, 248, 0.18), 0 18px 40px -8px rgba(0, 0, 0, 0.5);
+}
+
+.text-jet-stream {
+  background: linear-gradient(125deg, #F0F9FF 10%, #7DD3FC 52%, #5EEAD4 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* React Bits: ShinyText animation */
+@keyframes shine {
+  0% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+
+.animate-shine {
+  animation: shine 5s linear infinite;
+}
+
+/* React Bits: StarBorder orbital animations */
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+.animate-star-movement-bottom {
+  animation: star-movement-bottom linear infinite alternate;
+}
+
+.animate-star-movement-top {
+  animation: star-movement-top linear infinite alternate;
+}
+
+/* Orb atmospheric floating animations */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 34s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 26s linear infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050A14;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38BDF8, #5EEAD4);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shine,
+  .animate-star-movement-bottom,
+  .animate-star-movement-top,
+  .animate-float-slow,
+  .animate-orbit-slow,
+  .animate-orbit-reverse {
+    animation: none !important;
+  }
+}
